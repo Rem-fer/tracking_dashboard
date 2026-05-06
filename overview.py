@@ -24,10 +24,10 @@ with tab1:
     with st.spinner("Loading..."):
 
         with col1:
-            debit = sq.get_spending('week', "debit")
-            credit = sq.get_spending("week", "credit")
-            total = (abs(debit) + credit) if (debit is not None and credit is not None) else None
-            st.metric(label="Spending", value=f"£{total:.2f}" if total is not None else "—")
+            debit = sq.get_spending('week', "debit") or 0
+            credit = sq.get_spending("week", "credit") or 0
+            total = (abs(debit) + credit)
+            st.metric(label="Spending", value=f"£{total:.2f}")
 
         with col2:
             dw = sq.get_dw_minutes("week")

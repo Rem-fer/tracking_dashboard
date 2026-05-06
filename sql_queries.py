@@ -234,6 +234,7 @@ def review_text_submitted(week, year):
     finally:
         cursor.close()
 
-print(review_text_submitted(18,2026))
+print(get_spending('week', 'debit'))
+print(get_spending('month', 'credit'))
 
 

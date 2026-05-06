@@ -1,6 +1,7 @@
 import streamlit as st
 import os
-
+from dotenv import load_dotenv
+load_dotenv()
 # Simple Streamlit Auth
 if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
