@@ -8,7 +8,7 @@ def display_metrics(week,year):
     weekly_metrics = get_weekly_review(week, year)
     if weekly_metrics:
         dw_min, med_days, approaches, spending = weekly_metrics
-        hours, minutes = divmod(dw_min, 60)
+        hours, minutes = divmod(dw_min or 0, 60)
 
         values = [f"{hours}h {minutes}m", med_days, approaches, f"£{spending:,.2f}"]
         labels = ["Deep Work", "Meditation Days", "Approaches", "Spending"]

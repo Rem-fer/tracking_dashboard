@@ -9,7 +9,7 @@ from plotly_calplot import calplot
 # Title
 st.markdown("# Personal Dashboard")
 st.button("🔄 Refresh")
-tab1, tab2, tab3 = st.tabs(["Overview", "Finances", "Tracking"])
+tab1, tab2, tab3, tab4 = st.tabs(["Overview","Days Since", "Finances", "Tracking"])
 
 
 #----------OVERVIEW----------#
@@ -43,10 +43,6 @@ with tab1:
             approaches = sq.get_approaches("week")
             st.metric(label="Approaches", value=approaches if approaches is not None else 0)
 
-    last_cig_dt = datetime(2026,4,24)
-    days = (datetime.now() - last_cig_dt).days
-    st.metric(label="Days since last cig", value=days)
-
     # This week's focus
     st.markdown("### Focus")
     focus = sq.get_week_focus(year, week_num - 1)
@@ -57,10 +53,30 @@ with tab1:
     if st.button("Save metrics for review"):
         sq.save_metrics_for_review(week_num, datetime.now().isocalendar()[0], dw, days_meditated, approaches, total)
 
+#--------------DAYS SINCE-------------#
+with tab2:
+    # Days since
+        st.markdown("### Days Since:")
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            last_cig_dt = datetime(2026,5,31)
+            days = (datetime.now() - last_cig_dt).days
+            st.metric(label="Cigarette", value=days)
+
+        with col2:
+            last_cig_dt = datetime(2026,5,29)
+            days = (datetime.now() - last_cig_dt).days
+            st.metric(label="Alcohol", value=days)
+
+        with col3:
+            last_cig_dt = datetime(2026,5,29)
+            days = (datetime.now() - last_cig_dt).days
+            st.metric(label="Drugs", value=days)
 
 #--------------FINANCES-------------#
 
-with tab2:
+with tab3:
     st.markdown("## Finances 💷")
     st.markdown("### Balance")
     balances = get_balance_w_labels()
@@ -75,7 +91,7 @@ with tab2:
 
 
 #-----------TRACKING----------#
-with tab3:
+with tab4:
     st.markdown("## Tracking 🎯")
 
     st.markdown("### Meditation 🧘‍♂️")
