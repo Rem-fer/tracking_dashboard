@@ -31,7 +31,9 @@ year = datetime.now().isocalendar()[0]
 
 st.markdown("## Review for week:")
 with st.form("my_form 🗒️"):
-    week_num = st.number_input("Week", min_value=1, max_value=52, value=datetime.now().isocalendar()[1])
+    today_iso = datetime.now().isocalendar()
+    last_week_of_year = datetime(2032, 12, 28).isocalendar()[1]  # 28 Dec is always in the final ISO week
+    week_num = st.number_input("Week", min_value=1, max_value=last_week_of_year, value=today_iso.week)
     submitted = st.form_submit_button("Submit")
     if submitted:
 

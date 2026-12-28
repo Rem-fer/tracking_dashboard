@@ -1,2 +1,6 @@
 .streamlit
 .env
+/todoist.py
+/calendar/cal_backend.py
+__pycache__/
+.idea/
